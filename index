@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excel Functions Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow: hidden;
+        }
+        
+        .slide-container {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide {
+            display: none;
+            width: 90%;
+            max-width: 1200px;
+            height: 85vh;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 60px;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h1 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 15px;
+        }
+        
+        h2 {
+            color: #764ba2;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        h3 {
+            color: #555;
+            font-size: 1.3em;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        .objective {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+        
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+        
+        li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        code {
+            background: #f4f4f4;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 10px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .exercise {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            font-weight: 600;
+        }
+        
+        .exercise::before {
+            content: "✅ EXERCISE: ";
+            color: #ff6b6b;
+            font-weight: bold;
+        }
+        
+        .controls {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 1000;
+        }
+        
+        button {
+            padding: 15px 30px;
+            font-size: 1em;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: white;
+            color: #667eea;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            background: #667eea;
+            color: white;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .slide-number {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            background: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .power-query {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+        }
+        
+        .power-query strong {
+            color: #2e7d32;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-number">
+        <span id="currentSlide">1</span> / <span id="totalSlides">6</span>
+    </div>
+    
+    <div class="slide-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <h1 style="text-align: center; font-size: 3em; margin-top: 150px;">Excel Functions Training</h1>
+            <h2 style="text-align: center; color: #764ba2; margin-top: 30px;">Data Preparation, Analysis & Audit</h2>
+            <p style="text-align: center; font-size: 1.3em; margin-top: 40px; color: #666;">
+                Master Excel & Power Query for Data Quality Assurance
+            </p>
+            <div style="text-align: center; margin-top: 80px; font-size: 1.1em; color: #888;">
+                Press <strong>Next</strong> to begin →
+            </div>
+        </div>
+
+        <!-- Slide 2: Module 1 -->
+        <div class="slide">
+            <h1>Module 1: Data Preparation & Cleaning</h1>
+            <div class="objective">
+                <strong>Objective:</strong> Make raw data usable and consistent
+            </div>
+            
+            <h2>Excel Functions</h2>
+            <ol>
+                <li><strong>Remove unwanted spaces/characters:</strong>
+                    <ul>
+                        <li><code>=TRIM(A2)</code> – removes extra spaces</li>
+                        <li><code>=CLEAN(A2)</code> – removes hidden characters</li>
+                        <li><code>=SUBSTITUTE(A2,";","|")</code> – standardize separators</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Extract codes & dates:</strong>
+                    <ul>
+                        <li><code>=LEFT(instanceID,10)</code> – first 10 characters</li>
+                        <li><code>=RIGHT(interview_date,4)</code> – extract year</li>
+                        <li><code>=MID(items_owned,1,10)</code> – extract middle characters</li>
+                        <li><code>=TEXT(interview_date,"yyyy-mm-dd")</code> – format dates</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Merge identifiers:</strong>
+                    <ul>
+                        <li><code>=CONCAT(village,"-",key_ID)</code> – simple concatenation</li>
+                        <li><code>=TEXTJOIN("-",TRUE,village,key_ID,respondent_wall_type)</code> – advanced joining</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <div class="power-query">
+                <strong>Power Query (Better for Automation):</strong>
+                <ul>
+                    <li>Import table → <strong>Transform</strong> → Trim, Clean</li>
+                    <li><strong>Split Columns</strong> for delimited data like <code>items_owned</code></li>
+                    <li><strong>Replace Values</strong> to change NULL to blanks</li>
+                    <li><strong>Custom Column</strong> to create <code>HH_ID</code></li>
+                </ul>
+            </div>
+            
+            <div class="exercise">
+                Import this table → Clean items_owned → Create HH_ID = village-key_ID
+            </div>
+        </div>
+
+        <!-- Slide 3: Module 2 -->
+        <div class="slide">
+            <h1>Module 2: Exception & Anomaly Detection</h1>
+            <div class="objective">
+                <strong>Objective:</strong> Spot outliers & risky entries
+            </div>
+            
+            <h2>Detection Methods</h2>
+            <ol>
+                <li><strong>Flag unusual household sizes:</strong>
+                    <ul>
+                        <li><code>=IF(no_membrs>10,"Exception","OK")</code></li>
+                    </ul>
+                </li>
+                
+                <li><strong>Detect missing critical fields:</strong>
+                    <ul>
+                        <li><code>=IF(ISBLANK(items_owned),"Missing","Complete")</code></li>
+                    </ul>
+                </li>
+                
+                <li><strong>Check anomalies in meals:</strong>
+                    <ul>
+                        <li><code>=IF(no_meals<2,"Risk","Normal")</code></li>
+                    </ul>
+                </li>
+                
+                <li><strong>Duplicate checks with COUNTIFS:</strong>
+                    <ul>
+                        <li><code>=COUNTIFS(village,A2,interview_date,B2)>1</code></li>
+                        <li>Flags if same village/date combination appears multiple times</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Conditional Formatting:</strong>
+                    <ul>
+                        <li>Highlight <code>years_liv > 50</code></li>
+                        <li>Highlight <code>no_meals < 2</code></li>
+                        <li>Use color scales for quick visual analysis</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <div class="power-query">
+                <strong>Power Query Approach:</strong>
+                <ul>
+                    <li><strong>Add Conditional Column</strong> for exception flags</li>
+                    <li><strong>Filter Rows</strong> to isolate anomalies</li>
+                    <li><strong>Group By</strong> to find duplicate patterns</li>
+                </ul>
+            </div>
+            
+            <div class="exercise">
+                Highlight households with no_membrs > 8 AND no_meals <= 2
+            </div>
+        </div>
+
+        <!-- Slide 4: Module 3 -->
+        <div class="slide">
+            <h1>Module 3: Data Analysis & Reconciliation</h1>
+            <div class="objective">
+                <strong>Objective:</strong> Cross-check & validate data
+            </div>
+            
+            <h2>Analysis Techniques</h2>
+            <ol>
+                <li><strong>XLOOKUP/INDEX-MATCH for validation:</strong>
+                    <ul>
+                        <li><code>=XLOOKUP(village,MasterList[Village],MasterList[Code],"Not Found")</code></li>
+                        <li>Alternative: <code>=INDEX(MasterList[Code],MATCH(village,MasterList[Village],0))</code></li>
+                    </ul>
+                </li>
+                
+                <li><strong>SUMPRODUCT for pattern analysis:</strong>
+                    <ul>
+                        <li>Average members by wall type:</li>
+                        <li><code>=SUMPRODUCT((respondent_wall_type="muddaub")*(no_membrs))/(COUNTIF(respondent_wall_type,"muddaub"))</code></li>
+                    </ul>
+                </li>
+                
+                <li><strong>Outlier detection (RANK/PERCENTILE):</strong>
+                    <ul>
+                        <li><code>=RANK(no_membrs,no_membrs_range)</code></li>
+                        <li><code>=PERCENTILE(no_membrs_range,0.95)</code> – find 95th percentile</li>
+                        <li><code>=IF(no_membrs>PERCENTILE($B$2:$B$100,0.95),"Top 5%","")</code></li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <div class="power-query">
+                <strong>Power Query Advanced Functions:</strong>
+                <ul>
+                    <li><strong>Merge Queries</strong> – Join with master lists (like VLOOKUP/XLOOKUP)</li>
+                    <li><strong>Group By</strong> → Advanced → Add aggregation for averages</li>
+                    <li><strong>Statistics</strong> columns for percentiles and outliers</li>
+                    <li><strong>Table.SelectRows</strong> in Advanced Editor for custom filtering</li>
+                </ul>
+            </div>
+            
+            <div class="exercise">
+                Identify the top 5% households by no_membrs using PERCENTILE
+            </div>
+        </div>
+
+        <!-- Slide 5: Module 4 -->
+        <div class="slide">
+            <h1>Module 4: Audit Reporting & Summarization</h1>
+            <div class="objective">
+                <strong>Objective:</strong> Create clear reports for decision-makers
+            </div>
+            
+            <h2>Reporting Tools</h2>
+            <ol>
+                <li><strong>PivotTables:</strong>
+                    <ul>
+                        <li>Insert → PivotTable</li>
+                        <li>Rows: <code>village</code></li>
+                        <li>Values: <code>Average of no_membrs</code>, <code>Sum of liv_count</code></li>
+                        <li>Insert PivotChart for visualization</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Count items per household:</strong>
+                    <ul>
+                        <li>Create calculated column:</li>
+                        <li><code>=LEN(items_owned)-LEN(SUBSTITUTE(items_owned,";",""))+1</code></li>
+                        <li>This counts semicolons to determine number of items</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Top 10 Analysis:</strong>
+                    <ul>
+                        <li>Sort by item count → Show only top 10</li>
+                        <li>Use PivotTable filters: Value Filters → Top 10</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <div class="power-query">
+                <strong>Power Query Reporting Features:</strong>
+                <ul>
+                    <li><strong>Group By</strong> for aggregations (Sum, Average, Count, etc.)</li>
+                    <li><strong>Pivot Column</strong> to create cross-tab reports</li>
+                    <li><strong>Split Column by Delimiter</strong> to break apart items_owned</li>
+                    <li><strong>Count Rows</strong> grouped by categories</li>
+                    <li><strong>Sort Rows</strong> → Top N for ranking analysis</li>
+                </ul>
+            </div>
+            
+            <div class="exercise">
+                Create a pivot showing: Average household size (no_membrs) by respondent_wall_type
+            </div>
+        </div>
+
+        <!-- Slide 6: Module 5 -->
+        <div class="slide">
+            <h1>Module 5: Controls, Documentation & Automation</h1>
+            <div class="objective">
+                <strong>Objective:</strong> Protect and automate audit checks
+            </div>
+            
+            <h2>Control Mechanisms</h2>
+            <ol>
+                <li><strong>Data Validation:</strong>
+                    <ul>
+                        <li>Data → Data Validation</li>
+                        <li>Restrict <code>no_meals</code> to numbers 1–5</li>
+                        <li>Restrict <code>interview_date</code> to valid date range</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Protect Workbook:</strong>
+                    <ul>
+                        <li>Review → Protect Sheet</li>
+                        <li>Allow select only unlocked cells</li>
+                        <li>Prevent accidental data modification</li>
+                    </ul>
+                </li>
+                
+                <li><strong>Basic Macro for automated checks:</strong>
+<pre>Sub CheckMeals()
+    Dim rng As Range
+    For Each rng In Range("L2:L100")
+        If rng.Value < 2 Then
+            rng.Interior.Color = vbRed
+        End If
+    Next rng
+End Sub</pre>
+                </li>
+                
+                <li><strong>Audit Trail:</strong>
+                    <ul>
+                        <li><code>=CELL("filename",A1)</code> – record file path</li>
+                        <li><code>=INFO("directory")</code> – capture folder location</li>
+                        <li><code>=NOW()</code> – timestamp for when data was processed</li>
+                    </ul>
+                </li>
+            </ol>
+            
+            <div class="power-query">
+                <strong>Power Query Automation:</strong>
+                <ul>
+                    <li><strong>Refresh queries automatically</strong> on file open</li>
+                    <li><strong>Parameter queries</strong> for dynamic data sources</li>
+                    <li><strong>Custom Functions</strong> for reusable transformations</li>
+                    <li><strong>Query Dependencies</strong> to chain transformations</li>
+                    <li><strong>Load to Connection Only</strong> for intermediate steps</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Additional Excel Functions -->
+        <div class="slide">
+            <h1>Additional Excel Functions for Data Auditing</h1>
+            
+            <h2>Text & String Functions</h2>
+            <ul>
+                <li><code>=UPPER(A2)</code> / <code>=LOWER(A2)</code> / <code>=PROPER(A2)</code> – standardize text case</li>
+                <li><code>=LEN(A2)</code> – count characters (useful for validation)</li>
+                <li><code>=FIND("text",A2)</code> / <code>=SEARCH("text",A2)</code> – locate text position</li>
+                <li><code>=REPLACE(A2,1,3,"XXX")</code> – replace by position</li>
+                <li><code>=REPT("*",5)</code> – repeat characters</li>
+                <li><code>=EXACT(A2,B2)</code> – case-sensitive comparison</li>
+            </ul>
+            
+            <h2>Logical & Error Handling</h2>
+            <ul>
+                <li><code>=AND(no_membrs>0, no_meals>0)</code> – multiple conditions</li>
+                <li><code>=OR(village="A", village="B")</code> – any condition true</li>
+                <li><code>=NOT(ISBLANK(A2))</code> – reverse logic</li>
+                <li><code>=IFERROR(VLOOKUP(...), "Not Found")</code> – handle errors gracefully</li>
+                <li><code>=IFNA(XLOOKUP(...), "Missing")</code> – handle #N/A errors</li>
+                <li><code>=IFS(no_membrs>10,"Large",no_membrs>5,"Medium",TRUE,"Small")</code> – multiple IF conditions</li>
+            </ul>
+            
+            <h2>Date & Time Functions</h2>
+            <ul>
+                <li><code>=TODAY()</code> / <code>=NOW()</code> – current date/timestamp</li>
+                <li><code>=YEAR(A2)</code> / <code>=MONTH(A2)</code> / <code>=DAY(A2)</code> – extract date parts</li>
+                <li><code>=DATEDIF(start_date,end_date,"Y")</code> – calculate years between dates</li>
+                <li><code>=EOMONTH(A2,0)</code> – end of month</li>
+                <li><code>=NETWORKDAYS(start,end)</code> – working days between dates</li>
+                <li><code>=WEEKDAY(A2)</code> – day of week (1-7)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 8: More Advanced Functions -->
+        <div class="slide">
+            <h1>Advanced Excel Functions</h1>
+            
+            <h2>Statistical & Math Functions</h2>
+            <ul>
+                <li><code>=AVERAGE(B2:B100)</code> / <code>=MEDIAN(B2:B100)</code> – central tendency</li>
+                <li><code>=MODE.SNGL(B2:B100)</code> – most frequent value</li>
+                <li><code>=STDEV.P(B2:B100)</code> – standard deviation</li>
+                <li><code>=QUARTILE(B2:B100,1)</code> – first quartile</li>
+                <li><code>=COUNTIF(A:A,"muddaub")</code> – count with criteria</li>
+                <li><code>=SUMIF(B:B,">5",C:C)</code> – conditional sum</li>
+                <li><code>=AVERAGEIF(A:A,"God",B:B)</code> – conditional average</li>
+                <li><code>=MAXIFS(B:B,A:A,"criteria")</code> – max with conditions</li>
+                <li><code>=MINIFS(B:B,A:A,"criteria")</code> – min with conditions</li>
+            </ul>
+            
+            <h2>Lookup & Reference Functions</h2>
+            <ul>
+                <li><code>=VLOOKUP(lookup_value,table,col_index,FALSE)</code> – vertical lookup</li>
+                <li><code>=HLOOKUP(lookup_value,table,row_index,FALSE)</code> – horizontal lookup</li>
+                <li><code>=CHOOSE(2,"A","B","C")</code> – returns "B" (2nd option)</li>
+                <li><code>=INDIRECT("A"&ROW())</code> – dynamic cell reference</li>
+                <li><code>=OFFSET(A1,2,3)</code> – reference cells by offset</li>
+                <li><code>=FILTER(A2:C100,B2:B100>5)</code> – dynamic array filtering</li>
+                <li><code>=UNIQUE(A2:A100)</code> – extract unique values</li>
+                <li><code>=SORT(A2:C100,2,-1)</code> – sort by 2nd column descending</li>
+            </ul>
+            
+            <h2>Data Type & Validation</h2>
+            <ul>
+                <li><code>=ISBLANK(A2)</code> / <code>=ISTEXT(A2)</code> / <code>=ISNUMBER(A2)</code></li>
+                <li><code>=ISERROR(A2)</code> / <code>=ISNA(A2)</code> – error checking</li>
+                <li><code>=TYPE(A2)</code> – returns data type (1=number, 2=text, etc.)</li>
+            </ul>
+        </div>
+
+        <!-- Slide 9: Power Query M Language Functions -->
+        <div class="slide">
+            <h1>Power Query M Language Functions</h1>
+            
+            <h2>Table Functions</h2>
+            <ul>
+                <li><code>Table.AddColumn()</code> – add calculated columns</li>
+                <li><code>Table.RemoveColumns()</code> – remove unwanted columns</li>
+                <li><code>Table.RenameColumns()</code> – rename columns</li>
+                <li><code>Table.TransformColumnTypes()</code> – change data types</li>
+                <li><code>Table.Distinct()</code> – remove duplicate rows</li>
+                <li><code>Table.SelectRows()</code> – filter rows with custom logic</li>
+                <li><code>Table.Sort()</code> – sort by multiple columns</li>
+                <li><code>Table.Group()</code> – group and aggregate data</li>
+                <li><code>Table.NestedJoin()</code> – advanced joins</li>
+                <li><code>Table.Unpivot()</code> – convert columns to rows</li>
+                <li><code>Table.Pivot()</code> – convert rows to columns</li>
+            </ul>
+            
+            <h2>Text Functions in Power Query</h2>
+            <ul>
+                <li><code>Text.Trim()</code> – remove spaces</li>
+                <li><code>Text.Clean()</code> – remove non-printable characters</li>
+                <li><code>Text.Upper() / Text.Lower() / Text.Proper()</code></li>
+                <li><code>Text.Contains()</code> – check if text exists</li>
+                <li><code>Text.StartsWith() / Text.EndsWith()</code></li>
+                <li><code>Text.Replace()</code> – replace text</li>
+                <li><code>Text.Split()</code> – split by delimiter</li>
+                <li><code>Text.Combine()</code> – join text with separator</li>
+            </ul>
+            
+            <h2>Date Functions in Power Query</h2>
+            <ul>
+                <li><code>Date.Year() / Date.Month() / Date.Day()</code></li>
+                <li><code>Date.DayOfWeek()</code> – get day of week</li>
+                <li><code>Date.AddDays() / Date.AddMonths() / Date.AddYears()</code></li>
+                <li><code>Duration.Days()</code> – calculate date differences</li>
+            </ul>
+        </div>
+
+        <!-- Slide 10: Power Query Advanced -->
+        <div class="slide">
+            <h1>Advanced Power Query Techniques</h1>
+            
+            <h2>Conditional & Logical Functions</h2>
+            <ul>
+                <li><code>if [no_membrs] > 10 then "Large" else "Normal"</code></li>
+                <li><code>if [no_meals] < 2 then "Risk" else if [no_meals] < 3 then "Watch" else "OK"</code></li>
+                <li><code>List.Contains({1,2,3}, [value])</code> – check if value in list</li>
+            </ul>
+            
+            <h2>Error Handling in Power Query</h2>
+            <ul>
+                <li><code>try [column] otherwise null</code> – handle errors</li>
+                <li><code>Table.ReplaceErrorValues()</code> – replace all errors</li>
+                <li><code>Table.RemoveRowsWithErrors()</code> – remove error rows</li>
+            </ul>
+            
+            <h2>List Functions</h2>
+            <ul>
+                <li><code>List.Count()</code> – count items in list</li>
+                <li><code>List.Sum() / List.Average() / List.Max() / List.Min()</code></li>
+                <li><code>List.Distinct()</code> – unique values</li>
+                <li><code>List.Select()</code> – filter list</li>
+                <li><code>List.Transform()</code> – apply function to each item</li>
+            </ul>
+            
+            <h2>Data Type Conversions</h2>
+            <ul>
+                <li><code>Number.FromText()</code> – convert text to number</li>
+                <li><code>Date.FromText()</code> – convert text to date</li>
+                <li><code>Text.From()</code> – convert to text</li>
+                <li><code>Int64.From() / Decimal.From()</code> – specific number types</li>
+            </ul>
+            
+            <h2>File & Folder Operations</h2>
+            <ul>
+                <li><code>Folder.Files()</code> – get all files in folder</li>
+                <li><code>Excel.Workbook()</code> – load Excel file</li>
+                <li><code>Csv.Document()</code> – load CSV file</li>
+                <li><code>Json.Document()</code> – load JSON data</li>
+                <li><code>Web.Contents()</code> – fetch data from web</li>
+            </ul>
+            
+            <div class="exercise">
+                Practice combining multiple Power Query functions to create a complete data cleaning pipeline!
+            </div>
+        </div>
+
+        <!-- Slide 11: Excel Formula Basics -->
+        <div class="slide">
+            <h1>9. Excel Formula Basics</h1>
+            <div class="objective">
+                <strong>Definition:</strong> A formula is an expression that calculates a value using cell references, numbers, or functions.
+                <br><strong>Role in auditing:</strong> Allows auditors to quickly check totals, compare values, and prepare data for exception testing.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <p>In <code>Raw_Data</code>, cell <code>E2</code>:</p>
+            <pre>=C2*D2</pre>
+            <p>→ Calculates total meals consumed per household.</p>
+            <p>Copy down to all rows to apply the formula to the entire dataset.</p>
+            
+            <h2>Key Concepts</h2>
+            <ul>
+                <li><strong>Cell References:</strong> Use cell addresses (A1, B2) in formulas</li>
+                <li><strong>Operators:</strong> + (add), - (subtract), * (multiply), / (divide)</li>
+                <li><strong>Absolute vs Relative:</strong> $A$1 (absolute), A1 (relative)</li>
+                <li><strong>Formula Auditing:</strong> Use Trace Precedents/Dependents to check formula relationships</li>
+            </ul>
+            
+            <div class="exercise">
+                Insert a column named "Total_Consumption" and compute Members × Meals for all households
+            </div>
+        </div>
+
+        <!-- Slide 12: Logical Formulas -->
+        <div class="slide">
+            <h1>10. Logical Formulas (IF, AND, OR, IS, IFERROR)</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Logical formulas return results based on conditions (true/false).
+                <br><strong>Role in auditing:</strong> Useful for flagging exceptions, applying business rules, and validating data.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Simple IF Statement</h3>
+            <p>In <code>F2</code>:</p>
+            <pre>=IF(D2&lt;2,"Exception","OK")</pre>
+            <p>→ Flags households with fewer than 2 meals.</p>
+            
+            <h3>Nested IF with AND</h3>
+            <p>In <code>G2</code>:</p>
+            <pre>=IF(AND(C2&gt;8,D2&lt;2),"Critical Risk","Normal")</pre>
+            <p>→ Flags households with many members AND few meals.</p>
+            
+            <h2>Additional Logical Functions</h2>
+            <ul>
+                <li><code>=OR(C2&gt;10, D2&lt;1)</code> – True if ANY condition met</li>
+                <li><code>=NOT(ISBLANK(A2))</code> – Reverse logic check</li>
+                <li><code>=IFERROR(B2/C2,"Error")</code> – Handle division errors</li>
+                <li><code>=IFNA(XLOOKUP(...), "Not Found")</code> – Handle #N/A errors specifically</li>
+                <li><code>=IFS(D2&lt;2,"Low",D2&lt;4,"Medium",TRUE,"High")</code> – Multiple conditions</li>
+            </ul>
+            
+            <div class="exercise">
+                Create a column "Audit_Flag" that marks households as "High Risk" if members > 8 OR meals < 2
+            </div>
+        </div>
+
+        <!-- Slide 13: Math Formulas -->
+        <div class="slide">
+            <h1>11. Math Formulas (SUM, ROUND, RANDBETWEEN, SUMIF)</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Math functions perform calculations on numeric data.
+                <br><strong>Role in auditing:</strong> Summarize totals, calculate averages, and generate random samples for testing.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Total members:</h3>
+            <pre>=SUM(C2:C50)</pre>
+            
+            <h3>Average meals (rounded):</h3>
+            <pre>=ROUND(AVERAGE(D2:D50),0)</pre>
+            
+            <h3>Random household selection:</h3>
+            <pre>=RANDBETWEEN(2,50)</pre>
+            <p>→ Useful for random sampling in audits</p>
+            
+            <h2>Additional Math Functions</h2>
+            <ul>
+                <li><code>=SUMIF(D2:D50,"&lt;2",C2:C50)</code> – Sum members where meals &lt; 2</li>
+                <li><code>=ABS(C2-D2)</code> – Absolute value (remove negative)</li>
+                <li><code>=MOD(C2,2)</code> – Remainder after division (even/odd check)</li>
+                <li><code>=INT(C2/2)</code> – Round down to integer</li>
+                <li><code>=CEILING(C2,5)</code> – Round up to nearest multiple of 5</li>
+                <li><code>=FLOOR(C2,5)</code> – Round down to nearest multiple of 5</li>
+            </ul>
+            
+            <div class="exercise">
+                Use SUMIF to find the total members of households flagged "Exception"
+            </div>
+        </div>
+
+        <!-- Slide 14: Lookup & Reference -->
+        <div class="slide">
+            <h1>12. Lookup & Reference (VLOOKUP, INDEX, MATCH, OFFSET)</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Lookup functions retrieve data from a table based on search criteria.
+                <br><strong>Role in auditing:</strong> Used for reconciliations, cross-checking datasets, and verifying entries.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>VLOOKUP - Find data in Reconciliation sheet:</h3>
+            <pre>=VLOOKUP(B2,Reconciliation!B:D,3,FALSE)</pre>
+            <p>→ Looks up Household ID in column B, returns value from 3rd column</p>
+            
+            <h3>INDEX + MATCH - More flexible lookup:</h3>
+            <p>Find meals for Household ID 101:</p>
+            <pre>=INDEX(D2:D50,MATCH(101,B2:B50,0))</pre>
+            <p>→ MATCH finds position, INDEX returns value at that position</p>
+            
+            <h2>Additional Lookup Functions</h2>
+            <ul>
+                <li><code>=XLOOKUP(101,B2:B50,D2:D50,"Not Found")</code> – Modern replacement for VLOOKUP</li>
+                <li><code>=HLOOKUP(value,range,row,FALSE)</code> – Horizontal lookup</li>
+                <li><code>=OFFSET(A1,2,3,1,1)</code> – Reference cell by offset from starting point</li>
+                <li><code>=INDIRECT("A"&ROW())</code> – Create dynamic cell references</li>
+            </ul>
+            
+            <div class="exercise">
+                Build a lookup that returns the number of meals when a Household ID is entered
+            </div>
+        </div>
+
+        <!-- Slide 15: Statistical Formulas -->
+        <div class="slide">
+            <h1>13. Statistical Formulas (AVERAGEIF, COUNT, RANK)</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Statistical functions summarize data patterns.
+                <br><strong>Role in auditing:</strong> Identify trends, outliers, and benchmarks.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Average members for low-meal households:</h3>
+            <pre>=AVERAGEIF(D2:D50,"&lt;2",C2:C50)</pre>
+            
+            <h3>Count households with 3 meals:</h3>
+            <pre>=COUNTIF(D2:D50,3)</pre>
+            
+            <h3>Rank households by members:</h3>
+            <pre>=RANK(C2,C$2:C$50)</pre>
+            <p>→ Shows position in sorted list (1 = largest)</p>
+            
+            <h2>Additional Statistical Functions</h2>
+            <ul>
+                <li><code>=LARGE(C2:C50,3)</code> – 3rd largest value</li>
+                <li><code>=SMALL(C2:C50,3)</code> – 3rd smallest value</li>
+                <li><code>=MEDIAN(C2:C50)</code> – Middle value</li>
+                <li><code>=MODE.SNGL(D2:D50)</code> – Most frequent value</li>
+                <li><code>=STDEV.P(C2:C50)</code> – Standard deviation</li>
+                <li><code>=PERCENTILE(C2:C50,0.95)</code> – 95th percentile value</li>
+                <li><code>=QUARTILE(C2:C50,1)</code> – First quartile (25th percentile)</li>
+            </ul>
+            
+            <div class="exercise">
+                Identify the top 3 largest households using LARGE function
+            </div>
+        </div>
+
+        <!-- Slide 16: Text Formulas -->
+        <div class="slide">
+            <h1>14. Text Formulas (LEFT, LEN, PROPER, SUBSTITUTE)</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Text functions manipulate and clean text values.
+                <br><strong>Role in auditing:</strong> Ensures consistency of IDs, names, and codes.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Extract first 3 digits of Household ID:</h3>
+            <pre>=LEFT(B2,3)</pre>
+            
+            <h3>Check length of ID:</h3>
+            <pre>=LEN(B2)</pre>
+            <p>→ Validate ID format (should be consistent length)</p>
+            
+            <h3>Proper case for village names:</h3>
+            <pre>=PROPER(A2)</pre>
+            <p>→ Standardizes text: "KIPKELION" becomes "Kipkelion"</p>
+            
+            <h2>Additional Text Functions</h2>
+            <ul>
+                <li><code>=RIGHT(B2,4)</code> – Extract last 4 characters</li>
+                <li><code>=MID(B2,3,5)</code> – Extract 5 characters starting at position 3</li>
+                <li><code>=UPPER(A2)</code> / <code>=LOWER(A2)</code> – Change case</li>
+                <li><code>=TRIM(A2)</code> – Remove extra spaces</li>
+                <li><code>=SUBSTITUTE(A2," ","-")</code> – Replace spaces with dashes</li>
+                <li><code>=CONCAT(A2,"-",B2)</code> – Join text</li>
+                <li><code>=TEXTJOIN("-",TRUE,A2:C2)</code> – Join range with delimiter</li>
+                <li><code>=FIND("Kip",A2)</code> – Find position of text (case-sensitive)</li>
+            </ul>
+            
+            <div class="exercise">
+                Extract village code from Household ID prefix (first 3 characters)
+            </div>
+        </div>
+
+        <!-- Slide 17: Date & Time -->
+        <div class="slide">
+            <h1>15. Date & Time Functions</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Date functions calculate and analyze time-based data.
+                <br><strong>Role in auditing:</strong> Track survey timelines, delays, and aging analysis.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <p>Assume <code>Survey_Date</code> in column E.</p>
+            
+            <h3>Days since survey:</h3>
+            <pre>=TODAY()-E2</pre>
+            
+            <h3>Working days since survey:</h3>
+            <pre>=NETWORKDAYS(E2,TODAY())</pre>
+            <p>→ Excludes weekends from count</p>
+            
+            <h2>Essential Date Functions</h2>
+            <ul>
+                <li><code>=TODAY()</code> – Current date (updates daily)</li>
+                <li><code>=NOW()</code> – Current date and time</li>
+                <li><code>=YEAR(E2)</code> / <code>=MONTH(E2)</code> / <code>=DAY(E2)</code> – Extract parts</li>
+                <li><code>=WEEKDAY(E2)</code> – Day of week (1=Sunday, 2=Monday, etc.)</li>
+                <li><code>=EOMONTH(E2,0)</code> – Last day of month</li>
+                <li><code>=EDATE(E2,3)</code> – Date 3 months later</li>
+                <li><code>=DATEDIF(E2,TODAY(),"D")</code> – Days between dates</li>
+                <li><code>=WORKDAY(E2,10)</code> – Date 10 working days later</li>
+                <li><code>=TEXT(E2,"dddd")</code> – Day name (Monday, Tuesday, etc.)</li>
+            </ul>
+            
+            <div class="exercise">
+                Flag all households surveyed on a Monday using WEEKDAY function (WEEKDAY=2)
+            </div>
+        </div>
+
+        <!-- Slide 18: Formulas Mix and Match -->
+        <div class="slide">
+            <h1>16. Formulas Mix and Match</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Combining multiple formulas to solve complex problems.
+                <br><strong>Role in auditing:</strong> Advanced checks like reconciling lists, identifying duplicates, tracking exceptions.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Compare Lists - Check if Household ID exists in another sheet:</h3>
+            <pre>=IF(COUNTIF(Reconciliation!B:B,B2)&gt;0,"Found","Missing")</pre>
+            
+            <h3>Get Last Value in List - Last meals entry:</h3>
+            <pre>=LOOKUP(2,1/(D2:D50&lt;&gt;""),D2:D50)</pre>
+            <p>→ Returns last non-empty value</p>
+            
+            <h3>Count Words in Village Name:</h3>
+            <pre>=LEN(A2)-LEN(SUBSTITUTE(A2," ",""))+1</pre>
+            <p>→ Counts spaces and adds 1</p>
+            
+            <h2>Advanced Combinations</h2>
+            <ul>
+                <li><strong>Conditional Unique Count:</strong> <code>=SUMPRODUCT((D2:D50&lt;2)/COUNTIF(A2:A50,A2:A50))</code></li>
+                <li><strong>Dynamic Sum by Color:</strong> Use SUMIF with conditional formatting reference</li>
+                <li><strong>Extract Numbers from Text:</strong> Array formulas with MID, VALUE</li>
+                <li><strong>Find Duplicates:</strong> <code>=IF(COUNTIF($A$2:A2,A2)&gt;1,"Duplicate","Unique")</code></li>
+            </ul>
+            
+            <div class="exercise">
+                Use INDEX + MATCH to build a 2-way lookup that returns meals when both Village and Household ID are entered
+            </div>
+        </div>
+
+        <!-- Slide 19: Named Ranges -->
+        <div class="slide">
+            <h1>17. Named Ranges</h1>
+            <div class="objective">
+                <strong>Definition:</strong> A way to assign a name to a cell or range of cells.
+                <br><strong>Role in auditing:</strong> Makes formulas easier to read and reduces errors.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Creating a Named Range:</h3>
+            <ol>
+                <li>Highlight <code>C2:C50</code> (Household Members)</li>
+                <li>Go to <strong>Formulas → Define Name → "Members"</strong></li>
+                <li>In a new cell:</li>
+            </ol>
+            <pre>=AVERAGE(Members)</pre>
+            <p>→ Much easier to understand than <code>=AVERAGE(C2:C50)</code></p>
+            
+            <h2>Benefits of Named Ranges</h2>
+            <ul>
+                <li><strong>Readability:</strong> <code>=SUM(Sales)</code> vs <code>=SUM(F2:F100)</code></li>
+                <li><strong>Easy Updates:</strong> Change range once, updates everywhere</li>
+                <li><strong>Scope:</strong> Can be workbook-wide or sheet-specific</li>
+                <li><strong>Formula Clarity:</strong> <code>=TotalRevenue-TotalCosts</code></li>
+            </ul>
+            
+            <h2>Dynamic Named Range (Advanced):</h2>
+            <p>Create a range that automatically expands with new data:</p>
+            <pre>=OFFSET($D$2,0,0,COUNTA($D:$D)-1,1)</pre>
+            <p>Then test with: <code>=MAX(Meals)</code></p>
+            
+            <div class="exercise">
+                Create a dynamic named range for "Meals" column and test with MAX(Meals)
+            </div>
+        </div>
+
+        <!-- Slide 20: Data Validation -->
+        <div class="slide">
+            <h1>18. Data Validation</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Restricts the type of data or values entered into a cell.
+                <br><strong>Role in auditing:</strong> Prevents errors in data entry and ensures integrity of survey data.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Basic Validation:</h3>
+            <ol>
+                <li>Select <code>D2:D50</code> (Meals)</li>
+                <li>Go to <strong>Data → Data Validation</strong></li>
+                <li>Allow: <strong>Whole Number</strong></li>
+                <li>Between <strong>1</strong> and <strong>5</strong></li>
+                <li>Add error alert: "Meals must be between 1 and 5."</li>
+            </ol>
+            
+            <h2>Validation Types</h2>
+            <ul>
+                <li><strong>List:</strong> Dropdown from range or comma-separated values</li>
+                <li><strong>Whole Number/Decimal:</strong> Numeric constraints</li>
+                <li><strong>Date:</strong> Date range validation</li>
+                <li><strong>Text Length:</strong> Limit character count</li>
+                <li><strong>Custom Formula:</strong> Advanced validation rules</li>
+            </ul>
+            
+            <h2>Advanced: Dependent Drop-downs</h2>
+            <p>Create cascading dropdowns where second list depends on first selection:</p>
+            <ol>
+                <li>Column A: Villages (list validation)</li>
+                <li>Column B: Household IDs (formula: <code>=INDIRECT(A2)</code>)</li>
+                <li>Create named ranges for each village's household IDs</li>
+            </ol>
+            
+            <div class="exercise">
+                Create a dependent drop-down where Column B (Household IDs) depends on the village chosen in Column A
+            </div>
+        </div>
+
+        <!-- Slide 21: Data Sorting & Filtering -->
+        <div class="slide">
+            <h1>19. Data Sorting & Filtering</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Organizing and extracting specific records.
+                <br><strong>Role in auditing:</strong> Enables quick identification of anomalies or priority households.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Basic Sorting:</h3>
+            <ul>
+                <li>Sort households by <code>Members</code> (largest to smallest)</li>
+                <li>Data → Sort → Sort by: Members, Order: Largest to Smallest</li>
+            </ul>
+            
+            <h3>Basic Filtering:</h3>
+            <ul>
+                <li>Data → Filter (or Ctrl+Shift+L)</li>
+                <li>Filter only households with <code>Meals &lt; 2</code></li>
+            </ul>
+            
+            <h3>Advanced Filter:</h3>
+            <ol>
+                <li>Copy households from Village "Kipkelion" to a new sheet</li>
+                <li>Data → Advanced → Criteria Range</li>
+                <li>Set criteria: Village = "Kipkelion"</li>
+                <li>Copy to: Another location</li>
+            </ol>
+            
+            <h2>Sorting Techniques</h2>
+            <ul>
+                <li><strong>Single Column Sort:</strong> Click column header → Sort A-Z</li>
+                <li><strong>Multi-Level Sort:</strong> Sort by multiple columns in priority order</li>
+                <li><strong>Custom Sort:</strong> Define your own sort order</li>
+                <li><strong>Sort by Color:</strong> Sort by cell/font color</li>
+            </ul>
+            
+            <div class="exercise">
+                Perform multi-level sorting: First by Village (A–Z), then by Members (Z–A)
+            </div>
+        </div>
+
+        <!-- Slide 22: Conditional Formatting -->
+        <div class="slide">
+            <h1>20. Conditional Formatting</h1>
+            <div class="objective">
+                <strong>Definition:</strong> Automatically applies formatting (colors, icons) based on rules.
+                <br><strong>Role in auditing:</strong> Highlights exceptions visually for quick review.
+            </div>
+            
+            <h2>Demo with Dataset</h2>
+            <h3>Highlight Low Meals:</h3>
+            <ol>
+                <li>Highlight <code>D2:D50</code> (Meals)</li>
+                <li>Conditional Formatting → New Rule → Use formula:</li>
+            </ol>
+            <pre>=D2&lt;2</pre>
+            <p>→ Fill with red background</p>
+            
+            <h3>Highlight Alternate Rows:</h3>
+            <pre>=MOD(ROW(),2)=0</pre>
+            <p>→ Makes data easier to read</p>
+            
+            <h2>Conditional Formatting Types</h2>
+            <ul>
+                <li><strong>Highlight Cell Rules:</strong> Greater than, less than, between, equal to</li>
+                <li><strong>Top/Bottom Rules:</strong> Top 10, above average, below average</li>
+                <li><strong>Data Bars:</strong> Visual bars showing relative values</li>
+                <li><strong>Color Scales:</strong> Gradient colors from low to high</li>
+                <li><strong>Icon Sets:</strong> Traffic lights, arrows, ratings</li>
+                <li><strong>Custom Formula:</strong> Any Excel formula for complex conditions</li>
+            </ul>
+            
+            <h3>Dynamic Search Highlighting:</h3>
+            <p>Highlight any row where Village contains "Chep":</p>
+            <pre>=ISNUMBER(SEARCH("Chep",$A2))</pre>
+            <p>Apply to entire row (e.g., <code>$A2:$E2</code>)</p>
+            
+            <div class="exercise">
+                Create a dynamic search that highlights any row where Village contains "Chep"
+            </div>
+        </div>
+    </div>
+
+    <div class="controls">
+        <button id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        function showSlide(n) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+            
+            slides[currentSlide - 1].classList.add('active');
+            document.getElementById('currentSlide').textContent = currentSlide;
+            
+            document.getElementById('prevBtn').disabled = currentSlide === 1;
+            document.getElementById('nextBtn').disabled = currentSlide === totalSlides;
+        }
+        
+        function changeSlide(direction) {
+            currentSlide += direction;
+            showSlide(currentSlide);
+        }
+        
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+        });
+        
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
